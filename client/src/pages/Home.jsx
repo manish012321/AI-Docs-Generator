@@ -1,56 +1,89 @@
+import { useState } from 'react'
 import Header from '../components/Header'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   WandSparkles,
   FileText,
-  Download,
   Zap,
   ShieldCheck,
   Clock,
-  Users,
-  Star,
-  ArrowRight,
-  CheckCircle,
-  MessageSquare,
+  ChevronDown,
   BarChart3,
 } from "lucide-react";
 
+// Rough input next to the page it becomes.
+const SAMPLES = [
+  {
+    id: "SOP",
+    note: "new hire starts monday. get them a laptop, make email + slack accounts, assign a buddy, check in friday",
+    title: "Employee onboarding procedure",
+    sections: [
+      ["1. Prepare equipment", "IT issues a configured laptop before the start date."],
+      ["2. Create accounts", "Set up email and Slack, then share sign-in steps."],
+      ["3. Assign a buddy", "A teammate guides the first week."],
+      ["4. Friday check-in", "The manager reviews progress and open questions."],
+    ],
+  },
+  {
+    id: "Resume",
+    note: "3 yrs react and node, built a billing dashboard, cut page load in half, want frontend role",
+    title: "Frontend developer",
+    sections: [
+      ["Summary", "Developer with three years of React and Node.js experience."],
+      ["Experience", "Built a billing dashboard."],
+      ["Impact", "Cut page load time by 50%."],
+      ["Skills", "React, Node.js, JavaScript"],
+    ],
+  },
+  {
+    id: "Meeting notes",
+    note: "launch moved to 12th. priya owns testing, arjun doing landing page, review again thursday",
+    title: "Launch planning meeting",
+    sections: [
+      ["Decision", "The launch moves to the 12th."],
+      ["Owners", "Priya leads testing. Arjun builds the landing page."],
+      ["Next step", "The team reviews progress on Thursday."],
+    ],
+  },
+];
+
 const Home = () => {
-  const navigate = useNavigate();
+  const [sampleId, setSampleId] = useState(SAMPLES[0].id);
+  const sample = SAMPLES.find((s) => s.id === sampleId);
 
   const features = [
     {
-      icon: <Zap size={24} className="text-purple-600" />,
+      icon: <Zap size={20} />,
       title: "AI-Powered Document Generation",
       description:
         "Describe what you need in plain language and our AI instantly creates a professional, structured document.",
     },
     {
-      icon: <FileText size={24} className="text-purple-600" />,
+      icon: <FileText size={20} />,
       title: "Multiple Document Types",
       description:
         "Create proposals, reports, contracts, policies, business documents, and many other professional documents.",
     },
     {
-      icon: <WandSparkles size={24} className="text-purple-600" />,
+      icon: <WandSparkles size={20} />,
       title: "Smart AI Assistance",
       description:
         "Let AI organize your ideas, improve content, and turn simple instructions into polished documents.",
     },
     {
-      icon: <ShieldCheck size={24} className="text-purple-600" />,
+      icon: <ShieldCheck size={20} />,
       title: "Professional Formatting",
       description:
         "Generate clean and well-structured documents that are ready to review, edit, share, or download.",
     },
     {
-      icon: <Clock size={24} className="text-purple-600" />,
+      icon: <Clock size={20} />,
       title: "Save Time",
       description:
         "Create professional documents in minutes instead of spending hours writing everything manually.",
     },
     {
-      icon: <BarChart3 size={24} className="text-purple-600" />,
+      icon: <BarChart3 size={20} />,
       title: "Document Management",
       description:
         "Store, search, organize, and manage all your AI-generated documents from one workspace.",
@@ -108,452 +141,149 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
+    <div className="min-h-screen">
       <Header />
 
-      {/* ── HERO ── */}
-      <section className="bg-gradient-to-br from-purple-50 via-white to-purple-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="inline-flex items-center gap-2 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 font-semibold px-4 py-2 rounded-full text-sm mb-6">
-            <WandSparkles size={16} />
-            AI-Powered Document Generator
-          </span>
-
-          <h1 className="text-5xl lg:text-7xl font-extrabold leading-tight text-gray-900 dark:text-white">
-            Create Professional
-            <span className="text-purple-600 dark:text-purple-400">
-              {" "}Documents{" "}
-            </span>
-            in Minutes
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-24">
+        <div>
+          <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl">
+            Rough notes in. Finished documents out.
           </h1>
-
-          <p className="mt-6 text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Stop spending hours creating professional documents manually.
-            Describe what you need — AI turns your ideas into polished,
-            structured documents instantly.
+          <p className="mt-6 max-w-md text-lg text-muted">
+            Type what you know in plain words. AI Docs turns it into a structured
+            resume, SOP, report or set of notes that you can download as a PDF.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
-            <button
-              onClick={() => navigate('/register')}
-              className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-4 rounded-xl shadow-lg hover:scale-105 transition-all duration-300"
-            >
-              <WandSparkles size={20} />
-              Get Started Free
-              <ArrowRight size={18} />
-            </button>
-
-            <button
-              onClick={() => navigate('/how-it-works')}
-              className="flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 font-semibold px-8 py-4 rounded-xl hover:border-purple-300 hover:scale-105 transition-all duration-300"
-            >
-              See How It Works
-            </button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/register" className="btn btn-primary btn-lg">Start for free</Link>
+            <Link to="/how-it-works" className="btn btn-secondary btn-lg">See how it works</Link>
           </div>
+        </div>
 
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-12 mt-16">
+        <div>
+          <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Example documents">
+            {SAMPLES.map((s) => (
+              <button key={s.id} className="chip" aria-pressed={s.id === sampleId} onClick={() => setSampleId(s.id)}>
+                {s.id}
+              </button>
+            ))}
+          </div>
+          <div className="relative z-10 mr-8 -rotate-1 rounded-xl bg-mark p-4 text-sm font-medium shadow-sheet sm:mr-20">
+            {sample.note}
+          </div>
+          <article className="panel -mt-3 ml-4 min-h-[23rem] px-6 pb-7 pt-9 shadow-sheet sm:ml-12 sm:px-9">
+            <h2 className="border-b-2 border-ink pb-3 text-2xl font-bold">{sample.title}</h2>
+            {sample.sections.map(([heading, text]) => (
+              <div key={heading} className="mt-4">
+                <h3 className="text-sm font-bold text-brand">{heading}</h3>
+                <p className="text-sm text-muted">{text}</p>
+              </div>
+            ))}
+          </article>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-paper">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4">
+          {[
+            ["10K+", "documents generated"],
+            ["98%", "user satisfaction"],
+            ["60%", "time saved"],
+            ["Free", "to get started"],
+          ].map(([value, label]) => (
+            <div key={label} className="flex flex-col">
+              <dt className="order-2 text-sm text-muted">{label}</dt>
+              <dd className="font-display text-3xl font-bold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="section-title">Three steps to a document</h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-3">
+          {[
+            ["Describe it", "Say what you need in everyday language. No formatting required."],
+            ["Let AI draft it", "Your notes are organised into a structured, professional document."],
+            ["Check and download", "Read it through, copy the text or save it as a PDF."],
+          ].map(([title, desc], i) => (
+            <li key={title} className="border-t-2 border-ink pt-5">
+              <span className="font-display text-2xl font-bold text-brand">{i + 1}</span>
+              <h3 className="mt-2 text-xl font-bold">{title}</h3>
+              <p className="mt-2 text-muted">{desc}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <h2 className="section-title">What you get</h2>
+        <div className="panel mt-10 grid gap-x-12 gap-y-9 p-8 md:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon, title, description }) => (
+            <div key={title}>
+              <span className="text-brand">{icon}</span>
+              <h3 className="mt-3 text-lg font-bold">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <h2 className="section-title">What people say</h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {testimonials.map(({ name, role, company, text }) => (
+            <figure key={name} className="flex flex-col justify-between border-l-2 border-brand pl-5">
+              <blockquote className="text-lg leading-relaxed">“{text}”</blockquote>
+              <figcaption className="mt-4 text-sm text-muted">
+                <span className="font-semibold text-ink">{name}</span>, {role} at {company}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 pb-20 sm:px-6">
+        <h2 className="section-title">Questions</h2>
+        <div className="panel mt-8 divide-y divide-line">
+          {faqs.map(({ q, a }) => (
+            <details key={q} className="group px-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold">
+                {q}
+                <ChevronDown size={18} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="pb-5 text-muted">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-ink text-paper">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
+          <h2 className="section-title">Your next document is a few notes away.</h2>
+          <Link to="/register" className="btn btn-primary btn-lg shrink-0">Start for free</Link>
+        </div>
+      </section>
+
+      <footer className="bg-paper">
+        <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted sm:px-6">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 font-medium">
             {[
-              { value: "10K+", label: "Documents Generated" },
-              { value: "98%", label: "User Satisfaction" },
-              { value: "60%", label: "Time Saved" },
-              { value: "Free", label: "To Get Started" },
-            ].map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <h2 className="text-3xl font-bold text-purple-600 dark:text-purple-400">
-                  {value}
-                </h2>
-                <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
-                  {label}
-                </p>
-              </div>
+              ["/dashboard", "Create"],
+              ["/sops", "My documents"],
+              ["/how-it-works", "How it works"],
+              ["/contact", "Contact"],
+              ["/register", "Register"],
+              ["/login", "Log in"],
+            ].map(([to, label]) => (
+              <Link key={to} to={to} className="hover:text-brand">{label}</Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW IT WORKS ── */}
-      <section className="py-24 px-6 bg-white dark:bg-gray-900">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
-              How It Works
-            </h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">
-              Three simple steps to create your professional document
+          </nav>
+          <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-line pt-6">
+            <p>© 2026 AI Docs Generator. Built by Manish in Dehradun, India.</p>
+            <p className="flex gap-4">
+              <a className="hover:text-brand" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/manish-suriyal-8aaba82b0/">LinkedIn</a>
+              <a className="hover:text-brand" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to=manishsuriyal21@gmail.com">Gmail</a>
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                step: "1",
-                title: "Describe Your Document",
-                desc:
-                  "Tell AI what you need using simple natural language. No complicated formatting required.",
-                icon: (
-                  <MessageSquare
-                    size={28}
-                    className="text-purple-600"
-                  />
-                ),
-              },
-              {
-                step: "2",
-                title: "AI Creates It",
-                desc:
-                  "Our AI understands your requirements and generates a structured, professional document.",
-                icon: (
-                  <WandSparkles
-                    size={28}
-                    className="text-purple-600"
-                  />
-                ),
-              },
-              {
-                step: "3",
-                title: "Edit & Download",
-                desc:
-                  "Review your document, make changes if needed, and download or share it.",
-                icon: (
-                  <Download
-                    size={28}
-                    className="text-purple-600"
-                  />
-                ),
-              },
-            ].map(({ step, title, desc, icon }) => (
-              <div
-                key={step}
-                className="relative text-center p-8 bg-purple-50 dark:bg-gray-800 rounded-2xl border border-purple-100 dark:border-gray-700"
-              >
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold shadow-lg">
-                  {step}
-                </div>
-
-                <div className="w-16 h-16 bg-white dark:bg-gray-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
-                  {icon}
-                </div>
-
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                  {title}
-                </h3>
-
-                <p className="text-gray-600 dark:text-gray-400">
-                  {desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURES ── */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
-              Everything You Need
-            </h2>
-
-            <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">
-              Powerful AI features to simplify your documentation
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map(({ icon, title, description }) => (
-              <div
-                key={title}
-                className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-purple-300 dark:hover:border-purple-600 transition-all duration-300"
-              >
-                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center mb-4">
-                  {icon}
-                </div>
-
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                  {title}
-                </h3>
-
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TEMPLATES ── */}
-      {/* <section className="py-24 px-6 bg-white dark:bg-gray-900">
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
-            Ready-Made Templates
-          </h2>
-
-          <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg mb-12">
-            Start with a template and customize it to your needs
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              "Business Proposal",
-              "Project Report",
-              "Business Contract",
-              "Company Policy",
-              "Project Plan",
-              "Business Letter",
-            ].map((template) => (
-              <div
-                key={template}
-                onClick={() => navigate('/templates')}
-                className="flex items-center gap-3 p-4 bg-purple-50 dark:bg-gray-800 rounded-xl border border-purple-100 dark:border-gray-700 hover:border-purple-400 dark:hover:border-purple-500 cursor-pointer hover:shadow-md transition-all duration-300"
-              >
-                <CheckCircle
-                  size={18}
-                  className="text-purple-600 dark:text-purple-400 shrink-0"
-                />
-
-                <span className="text-gray-800 dark:text-gray-200 font-medium text-sm">
-                  {template}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <button
-            onClick={() => navigate('/templates')}
-            className="mt-8 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-xl transition-all duration-300 hover:scale-105"
-          >
-            Browse All Templates
-          </button>
-        </div>
-      </section> */}
-
-      {/* ── TESTIMONIALS ── */}
-      <section className="py-24 px-6 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
-              Loved by Teams
-            </h2>
-
-            <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">
-              See what our users say
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map(
-              ({ name, role, company, text, rating }) => (
-                <div
-                  key={name}
-                  className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm"
-                >
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(rating)].map((_, i) => (
-                      <Star
-                        key={i}
-                        size={16}
-                        className="text-yellow-400 fill-yellow-400"
-                      />
-                    ))}
-                  </div>
-
-                  <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-4">
-                    "{text}"
-                  </p>
-
-                  <div>
-                    <p className="font-bold text-gray-900 dark:text-white text-sm">
-                      {name}
-                    </p>
-
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {role} at {company}
-                    </p>
-                  </div>
-                </div>
-              )
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQ ── */}
-      <section className="py-24 px-6 bg-white dark:bg-gray-900">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
-              FAQ
-            </h2>
-
-            <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">
-              Common questions answered
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map(({ q, a }) => (
-              <div
-                key={q}
-                className="p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700"
-              >
-                <h3 className="font-bold text-gray-900 dark:text-white mb-2">
-                  ❓ {q}
-                </h3>
-
-                <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                  {a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-24 px-6 bg-purple-600 dark:bg-purple-800">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-white">
-            Ready to Create Your Next Document?
-          </h2>
-
-          <p className="mt-4 text-purple-100 text-lg">
-            Turn your ideas into professional documents with AI in minutes.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <button
-              onClick={() => navigate('/register')}
-              className="flex items-center justify-center gap-2 bg-white text-purple-600 font-bold px-8 py-4 rounded-xl hover:scale-105 transition-all duration-300 shadow-lg"
-            >
-              <WandSparkles size={20} />
-              Start Free Today
-            </button>
-
-            <button
-              onClick={() => navigate('/templates')}
-              className="flex items-center justify-center gap-2 border-2 border-white text-white font-semibold px-8 py-4 rounded-xl hover:bg-purple-700 transition-all duration-300"
-            >
-              Browse Templates
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FOOTER ── */}
-      <footer className="bg-gray-900 dark:bg-black text-gray-400 py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <h3 className="text-white font-bold text-lg mb-3">
-                AI Docs Generator
-              </h3>
-
-              <p className="text-sm leading-relaxed">
-                AI-powered platform to create professional documents in
-                minutes.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-3">
-                Product
-              </h4>
-
-              <ul className="space-y-2 text-sm">
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/dashboard')}
-                >
-                  Dashboard
-                </li>
-
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/templates')}
-                >
-                  Templates
-                </li>
-
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/sops')}
-                >
-                  My Documents
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-3">
-                Company
-              </h4>
-
-              <ul className="space-y-2 text-sm">
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/how-it-works')}
-                >
-                  How it Works
-                </li>
-
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/contact')}
-                >
-                  Contact
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-white font-semibold mb-3">
-                Get Started
-              </h4>
-
-              <ul className="space-y-2 text-sm">
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/register')}
-                >
-                  Register Free
-                </li>
-
-                <li
-                  className="hover:text-white cursor-pointer"
-                  onClick={() => navigate('/login')}
-                >
-                  Login
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>
-              © 2026 AI Docs Generator. Built with ❤️ by Manish ·
-              Dehradun, India
-            </p>
-
-            <a
-              className="m-2"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.linkedin.com/in/manish-suriyal-8aaba82b0/"
-            >
-              Linkedin
-            </a>
-
-            <a
-              className="m-2"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=manishsuriyal21@gmail.com"
-            >
-              Gmail
-            </a>
           </div>
         </div>
       </footer>
@@ -562,4 +292,3 @@ const Home = () => {
 };
 
 export default Home;
-

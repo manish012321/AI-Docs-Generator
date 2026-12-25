@@ -43,7 +43,7 @@ const Register = () => {
       setError("");
       await api.post("/auth/register", { name, email });
       setOtpSent(true);
-      toast.success("OTP sent to your email!", { autoClose: 2000 });
+      toast.success("We sent a code to your email!", { autoClose: 2000 });
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     } finally {
@@ -70,20 +70,14 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen">
       <Header />
 
       <div className="flex items-center justify-center px-4 py-14">
-        <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8">
-
-          {/* Heading */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-extrabold text-gray-800 dark:text-white">
-              Create Account 🚀
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400 mt-2">
-              Start generating professional SOPs
-            </p>
+        <div className="panel w-full max-w-md p-7 shadow-sheet sm:p-9">
+          <div className="mb-8">
+            <h1 className="page-title">Create your account</h1>
+            <p className="mt-2 text-muted">Free to start. No password needed.</p>
           </div>
 
           {!otpSent ? (
@@ -92,34 +86,34 @@ const Register = () => {
 
               {/* Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="mb-2 block text-sm font-semibold">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <User size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                    className="field !pl-11"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <label className="mb-2 block text-sm font-semibold">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full pl-11 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                    className="field !pl-11"
                   />
                 </div>
               </div>
@@ -128,7 +122,7 @@ const Register = () => {
               <button
                 onClick={() => googleLogin()}
                 type="button"
-                className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-white font-medium shadow-sm transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md hover:border-gray-400 active:scale-[0.98]"
+                className="btn btn-secondary btn-lg w-full"
               >
                 <img src="/google-icon-logo-svgrepo-com.svg" alt="Google" className="w-5 h-5" />
                 <span>Continue with Google</span>
@@ -136,7 +130,7 @@ const Register = () => {
 
               {/* Error */}
               {error && (
-                <div className="bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 px-4 py-3 rounded-xl text-sm">
+                <div className="rounded-lg border border-danger px-4 py-3 text-sm text-danger">
                   {error}
                 </div>
               )}
@@ -145,39 +139,37 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full py-3 rounded-2xl text-white font-semibold transition-all duration-300 ${
-                  loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700 hover:scale-[1.02]"
-                }`}
+                className="btn btn-primary btn-lg w-full"
               >
-                {loading ? "Sending OTP..." : "Send OTP"}
+                {loading ? "Sending code..." : "Email me a code"}
               </button>
             </form>
           ) : (
             // ── Step 2: OTP form ──
             <form onSubmit={handleVerifyOtp} className="space-y-5">
 
-              <p className="text-center text-gray-600 dark:text-gray-400 text-sm">
-                OTP sent to <span className="font-semibold text-blue-600">{email}</span>. Check your inbox.
+              <p className="mt-4 text-center text-sm text-muted">
+                OTP sent to <span className="font-semibold text-ink">{email}</span>. Check your inbox.
               </p>
 
               {/* OTP Input */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Enter OTP
+                <label className="mb-2 block text-sm font-semibold">
+                  6-digit code
                 </label>
                 <input
                   type="text"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
-                  placeholder="Enter 6-digit OTP"
+                  placeholder="000000"
                   maxLength={6}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:outline-none transition text-center text-xl tracking-widest"
+                  className="field text-center !text-xl tracking-widest"
                 />
               </div>
 
               {/* Error */}
               {error && (
-                <div className="bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 px-4 py-3 rounded-xl text-sm">
+                <div className="rounded-lg border border-danger px-4 py-3 text-sm text-danger">
                   {error}
                 </div>
               )}
@@ -186,28 +178,26 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full py-3 rounded-2xl text-white font-semibold transition-all duration-300 ${
-                  loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700 hover:scale-[1.02]"
-                }`}
+                className="btn btn-primary btn-lg w-full"
               >
-                {loading ? "Verifying..." : "Verify OTP"}
+                {loading ? "Verifying..." : "Verify code"}
               </button>
 
               {/* Back */}
               <button
                 type="button"
                 onClick={() => { setOtpSent(false); setOtp(""); setError(""); }}
-                className="w-full py-3 rounded-2xl text-gray-600 dark:text-gray-400 font-medium hover:underline"
+                className="btn btn-quiet w-full"
               >
-                ← Back
+                Use a different email
               </button>
             </form>
           )}
 
           {/* Login link */}
-          <p className="text-center text-gray-600 dark:text-gray-400 mt-6">
+          <p className="mt-4 text-center text-sm text-muted">
             Already have an account?{" "}
-            <Link to="/login" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+            <Link to="/login" className="font-semibold text-brand hover:underline">
               Login
             </Link>
           </p>

@@ -24,11 +24,10 @@ const Header = () => {
   };
 
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Dashboard", href: "/dashboard" },
-     { name: "Contact", href: "/contact" },
-    { name: "Docs", href: "/sops" },
-    { name: "How it Works", href: "/how-it-works" },
+    { name: "Create", href: "/dashboard" },
+    { name: "My documents", href: "/sops" },
+    { name: "How it works", href: "/how-it-works" },
+    { name: "Contact", href: "/contact" },
   ];
 
   const navigate = useNavigate();
@@ -52,138 +51,86 @@ const Header = () => {
     navigate('/login');
   };
 
+  const linkClass = ({ isActive }) =>
+    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+      isActive ? "bg-brand-soft text-brand" : "text-muted hover:text-ink"
+    }`;
+
+  const authButton = isAuthenticated ? (
+    <button onClick={openLogoutModal} className="btn btn-quiet">Log out</button>
+  ) : (
+    <button onClick={() => navigate("/login")} className="btn btn-quiet">Log in</button>
+  );
+
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-white/90 dark:bg-gray-900 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 shadow-sm">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-50 w-full border-b border-line bg-paper/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
+          <Link to="/" className="mr-auto flex items-center gap-2.5">
+            <span className="rounded-lg bg-brand p-1.5 text-on-brand"><FileText size={18} /></span>
+            <span className="font-display text-lg font-bold">AI Docs</span>
+          </Link>
 
-          <div onClick={()=> navigate('/')} className="flex items-center gap-3 cursor-pointer">
-            <div className="bg-purple-600 text-white p-2 rounded-2xl shadow-md">
-              <FileText size={22} />
-            </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-gray-800 dark:text-white">
-              AI Docs <span className="text-purple-600">Generator</span>
-            </h1>
-          </div>
-
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="mr-4 hidden items-center gap-1 md:flex">
             {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.href}
-                className={({ isActive }) =>
-                  `relative font-medium transition duration-300
-                   after:absolute after:left-0 after:-bottom-1
-                   after:h-0.5 after:bg-purple-600 after:transition-all
-                   hover:text-purple-600 hover:after:w-full
-                   dark:hover:text-purple-400
-                   ${isActive
-                     ? "text-purple-600 dark:text-purple-400 after:w-full"
-                     : "text-gray-700 dark:text-gray-300 after:w-0"
-                   }`
-                }
-              >
+              <NavLink key={link.name} to={link.href} className={linkClass}>
                 {link.name}
               </NavLink>
             ))}
           </nav>
 
-          {/* Logout / Login button */}
-          {isAuthenticated ? (
-            <button
-              onClick={openLogoutModal}
-              className="hover:bg-red-400 bg-red-100 dark:bg-red-900 dark:text-white hover:scale-105 active:scale-95 transition-all duration-300 text-black px-6 py-2.5 rounded-2xl font-semibold shadow-md"
-            >
-              Logout
-            </button>
-          ) : (
-            <button
-              onClick={() => navigate('/login')}
-              className="hover:bg-purple-100 dark:hover:bg-purple-900 dark:text-white hover:scale-105 active:scale-95 transition-all duration-300 text-black px-6 py-2.5 rounded-2xl font-semibold shadow-md"
-            >
-              Login
-            </button>
-          )}
-
           <button
             onClick={toggleTheme}
-            className="hover:bg-purple-100 dark:hover:bg-gray-700 dark:text-white hover:scale-105 active:scale-95 transition-all duration-300 text-black p-3 rounded-lg"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="btn btn-quiet !px-2.5"
           >
-            {theme === 'dark' ? <Sun /> : <Moon />}
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-
-          <div className="hidden md:block">
-            <button className="bg-purple-600 hover:bg-purple-700 hover:scale-105 active:scale-95 transition-all duration-300 text-white px-6 py-2.5 rounded-2xl font-semibold shadow-md">
-              Generate DOC
-            </button>
-          </div>
+          <div className="hidden sm:block">{authButton}</div>
+          <Link to="/dashboard" className="btn btn-primary !hidden md:!inline-flex">New document</Link>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-gray-700 transition dark:text-gray-300"
+            aria-label="Menu"
+            aria-expanded={isOpen}
+            className="btn btn-quiet !px-2.5 md:!hidden"
           >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
         {isOpen && (
-          <div className="md:hidden px-6 pb-5 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-700 shadow-sm">
-            <nav className="flex flex-col gap-4 mt-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="text-gray-700 dark:text-gray-300 hover:text-purple-600 font-medium transition"
-                >
-                  {link.name}
-                </Link>
-              ))}
-
-              <button className="mt-3 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-2xl font-semibold transition">
-                Generate DOC
-              </button>
-            </nav>
-          </div>
+          <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 md:hidden">
+            {navLinks.map((link) => (
+              <NavLink key={link.name} to={link.href} className={linkClass}>
+                {link.name}
+              </NavLink>
+            ))}
+            <div className="sm:hidden">{authButton}</div>
+          </nav>
         )}
       </header>
 
-      {/* ===== Logout Confirmation Modal ===== */}
       {showLogoutModal && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
           onClick={closeLogoutModal}
         >
-          <div
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 w-[90%] max-w-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
-              Confirm Logout
-            </h3>
-
-            <label className="flex items-center gap-3 my-5 cursor-pointer text-gray-700 dark:text-gray-300">
+          <div className="panel w-full max-w-sm p-6 shadow-sheet" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-xl font-bold">Log out?</h3>
+            <label className="my-5 flex cursor-pointer items-center gap-3 text-muted">
               <input
                 type="checkbox"
                 checked={confirmLogout}
                 onChange={(e) => setConfirmLogout(e.target.checked)}
-                className="w-5 h-5 accent-purple-600 cursor-pointer"
+                className="h-5 w-5 accent-brand"
               />
-              Are you sure you want to logout?
+              Yes, I want to log out
             </label>
-
             <div className="flex justify-end gap-3">
-              <button
-                onClick={closeLogoutModal}
-                className="px-5 py-2.5 rounded-2xl font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleLogout}
-                disabled={!confirmLogout}
-                className="px-5 py-2.5 rounded-2xl font-semibold bg-red-500 text-white hover:bg-red-600 transition disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                Logout
+              <button onClick={closeLogoutModal} className="btn btn-secondary">Cancel</button>
+              <button onClick={handleLogout} disabled={!confirmLogout} className="btn bg-danger text-paper">
+                Log out
               </button>
             </div>
           </div>

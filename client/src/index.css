@@ -1,3 +1,74 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Colors live here so light/dark flips in one place. */
+:root {
+  color-scheme: light;
+  --canvas: #eef0f6;
+  --paper: #ffffff;
+  --ink: #171a2b;
+  --muted: #555b73;
+  --line: #d9dce8;
+  --brand: #4b35d6;
+  --brand-strong: #3a27b3;
+  --on-brand: #ffffff;
+  --brand-soft: #ebe8ff;
+  --mark: #ffe27a;
+  --danger: #c22b3a;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #10121c;
+  --paper: #191c2a;
+  --ink: #eceef8;
+  --muted: #a2a8c0;
+  --line: #2e3247;
+  --brand: #9a8aff;
+  --brand-strong: #b0a3ff;
+  --on-brand: #12102a;
+  --brand-soft: #292650;
+  --mark: #6b5510;
+  --danger: #ff7b86;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-on-brand: var(--on-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-mark: var(--mark);
+  --color-danger: var(--danger);
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, sans-serif;
+  --shadow-sheet: 0 1px 2px rgb(23 26 43 / 0.06), 0 18px 40px -24px rgb(23 26 43 / 0.28);
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight text-balance; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-brand text-on-brand hover:bg-brand-strong; }
+  .btn-secondary { @apply border border-line bg-paper text-ink hover:border-brand hover:text-brand; }
+  .btn-quiet { @apply text-muted hover:bg-brand-soft hover:text-brand; }
+  .btn-lg { @apply px-6 py-3.5 text-base; }
+  .field { @apply w-full rounded-lg border border-line bg-paper px-4 py-3 text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand/20; }
+  .panel { @apply rounded-2xl border border-line bg-paper; }
+  .chip { @apply rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:border-brand hover:text-brand aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper; }
+  .page-title { @apply text-3xl font-bold md:text-4xl; }
+  .section-title { @apply text-3xl font-bold md:text-4xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
