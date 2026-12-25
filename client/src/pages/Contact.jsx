@@ -33,127 +33,53 @@ const Contact = () => {
     }
   };
 
+  const inputs = [
+    { name: "name", label: "Your name", type: "text" },
+    { name: "email", label: "Your email", type: "email" },
+    { name: "subject", label: "Subject", type: "text" },
+  ];
+
   return (
-    <>
+    <div className="min-h-screen">
       <Header />
 
-      <section
-        id="contact"
-        className="py-24 bg-gradient-to-b from-white to-purple-50 dark:from-gray-900 dark:to-gray-800 min-h-screen"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          {/* Heading */}
-          <div className="text-center mb-16">
-            <span className="px-4 py-2 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium">
-              Contact Us
-            </span>
-
-            <h2 className="mt-6 text-5xl font-bold text-gray-900 dark:text-white">
-              Get In Touch
-            </h2>
-
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Have questions about AI-DOcs Generator? We'd love to hear from you.
-              Send us a message and we'll respond as soon as possible.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12">
-
-            {/* Left Side */}
-            <div className="space-y-8">
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-md border border-transparent dark:border-gray-700">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                  Email
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  manishsuriyal21.com
-                </p>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-md border border-transparent dark:border-gray-700">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                  Phone
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  +91 9411393411
-                </p>
-              </div>
-
-              <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl shadow-md border border-transparent dark:border-gray-700">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                  Address
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Dehradun, Uttarakhand, India
-                </p>
-              </div>
+      <main className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <h1 className="page-title">Contact us</h1>
+          <p className="mt-3 text-lg text-muted">
+            Questions about AI Docs Generator? Send a message and we'll reply as soon as we can.
+          </p>
+          <dl className="mt-8 space-y-4">
+            <div>
+              <dt className="text-sm text-muted">Email</dt>
+              <dd><a className="font-semibold hover:text-brand" href="mailto:manishsuriyal21@gmail.com">manishsuriyal21@gmail.com</a></dd>
             </div>
-
-            {/* Form */}
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow-lg border border-transparent dark:border-gray-700">
-              <form onSubmit={handleSubmit} className="space-y-5">
-
-                <input
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your Name"
-                  className="w-full p-4 border border-gray-200 dark:border-gray-600 rounded-xl outline-none bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-purple-500"
-                />
-
-                <input
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="Your Email"
-                  className="w-full p-4 border border-gray-200 dark:border-gray-600 rounded-xl outline-none bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-purple-500"
-                />
-
-                <input
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Subject"
-                  className="w-full p-4 border border-gray-200 dark:border-gray-600 rounded-xl outline-none bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-purple-500"
-                />
-
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="5"
-                  placeholder="Your Message"
-                  className="w-full p-4 border border-gray-200 dark:border-gray-600 rounded-xl outline-none bg-white dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-purple-500"
-                ></textarea>
-
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="w-full py-4 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02]"
-                >
-                  {status === "sending" ? "Sending..." : "Send Message"}
-                </button>
-
-                {status === "success" && (
-                  <p className="text-green-600 dark:text-green-400 text-center font-medium">
-                    ✅ Message sent successfully!
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="text-red-600 dark:text-red-400 text-center font-medium">
-                    ❌ Something went wrong. Try again.
-                  </p>
-                )}
-
-              </form>
+            <div>
+              <dt className="text-sm text-muted">Phone</dt>
+              <dd><a className="font-semibold hover:text-brand" href="tel:+919411393411">+91 9411393411</a></dd>
             </div>
-
-          </div>
+          </dl>
         </div>
-      </section>
-    </>
+
+        <form onSubmit={handleSubmit} className="panel space-y-4 p-6 shadow-sheet sm:p-8">
+          {inputs.map(({ name, label, type }) => (
+            <label key={name} className="block text-sm font-semibold">
+              {label}
+              <input type={type} name={name} value={formData[name]} onChange={handleChange} required className="field mt-1.5 font-normal" />
+            </label>
+          ))}
+          <label className="block text-sm font-semibold">
+            Message
+            <textarea name="message" rows="5" value={formData.message} onChange={handleChange} required className="field mt-1.5 font-normal" />
+          </label>
+          <button type="submit" disabled={status === "sending"} className="btn btn-primary btn-lg w-full">
+            {status === "sending" ? "Sending..." : "Send message"}
+          </button>
+          {status === "success" && <p role="status" className="text-center font-medium text-brand">Message sent.</p>}
+          {status === "error" && <p role="alert" className="text-center font-medium text-danger">Message not sent. Please try again.</p>}
+        </form>
+      </main>
+    </div>
   );
 };
 
