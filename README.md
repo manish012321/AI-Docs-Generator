@@ -15,7 +15,7 @@
 
 ## 🌐 Live Demo
 
-**→ [https://your-app.vercel.app](https://www.generatordocs.me/)**
+**→ (https://www.generatordocs.me/)
 
 ---
 
