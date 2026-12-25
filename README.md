@@ -1,4 +1,8 @@
 # 📄 AI Docs Generator
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/14d3469f-3fa4-44ec-8759-0f4d9fa99f4b" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/73b2d6e4-4497-42c7-a71b-b085fcfe1776" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/d60e0ca9-f306-4a1a-9929-1fd26b540553" />
+
 
 > Transform raw text into professional documents — resumes, SOPs, meeting notes, reports, and more — in seconds using AI.
 
